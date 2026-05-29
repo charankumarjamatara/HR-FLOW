@@ -1,0 +1,107 @@
+🚀 Final Tech Stack (Recommended)
+1) Frontend Layer
+Core:
+React → UI development
+Antigravity → Generate UI from design
+Tailwind CSS → Fast styling
+Optional (if time permits):
+Framer Motion → Smooth animations
+Zustand → Lightweight state management
+2) Backend Layer
+Core:
+Node.js
+Express.js
+Why:
+Fast setup
+Easy API creation
+Perfect for AI orchestration
+3) Database Layer
+Choose ONE:
+Option A (Simplest):
+Firebase
+Firestore DB
+Easy integration
+Real-time support
+Option B (More structured):
+Supabase
+PostgreSQL
+Better for relational data
+
+👉 Recommendation: Use Firebase (faster for hackathon)
+
+4) AI Layer (Most Important)
+Primary:
+Google Gemini
+Why:
+Free tier friendly
+Fast responses
+Easy REST integration
+5) Agent Orchestration (Choose Based on Time)
+Option A (Recommended for you):
+Custom logic (manual orchestration in Node)
+
+👉 You already have:
+
+screen → interview → decision → hr
+Option B (Advanced):
+LangChain
+
+👉 Use only if:
+
+You finish early
+Want extra sophistication
+6) API Communication
+Native fetch OR
+Axios
+7) Deployment
+Frontend:
+Vercel
+Backend:
+Render
+Database:
+Firebase / Supabase (cloud-hosted)
+8) Optional Add-ons (High Impact, Low Effort)
+File Upload:
+Multer → Resume upload
+Authentication (optional):
+Firebase Auth
+🧠 Final Architecture Summary
+React (Antigravity UI)
+        ↓
+   Express API (Node.js)
+        ↓
+   Agent Controllers
+        ↓
+ Gemini API + Database
+⚠️ What You Should NOT Use
+
+Avoid these during hackathon:
+
+❌ Docker (time waste)
+❌ Microservices
+❌ Complex auth systems
+❌ Heavy state management (Redux etc.)
+❌ Local ML models
+🏁 Minimal Stack (If Time is Very Limited)
+
+If you’re under pressure, go with:
+
+React + Tailwind
+Node + Express
+Firebase
+Gemini API
+
+That’s enough to build the entire system.
+
+Final Recommendation
+
+Use this exact combination:
+
+React (Antigravity) + Node (Express) + Firebase + Gemini API
+
+This gives you:
+
+Fast development
+Clean architecture
+Strong AI capability
+High demo impact

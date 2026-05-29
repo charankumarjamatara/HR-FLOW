@@ -1,0 +1,283 @@
+# Product Requirement Document (PRD)
+
+## Product Title
+
+**Autonomous HR Operating System (Multi-Agent Workflow Engine)**
+
+---
+
+## 1. Objective
+
+Build a web-based system where multiple AI agents simulate real-world HR workflows across the employee lifecycle, including hiring, onboarding, performance tracking, leave management, and HR decision-making.
+
+The system should demonstrate:
+
+* Role-based AI agents
+* Workflow orchestration
+* Explainable decision-making
+
+---
+
+## 2. Problem Statement
+
+Traditional HR processes are manual, fragmented, and inefficient. There is no unified system where intelligent agents collaborate to automate decision-making across hiring and employee management.
+
+---
+
+## 3. Solution Overview
+
+Develop a **multi-agent system** where each HR function is represented by an AI agent. These agents interact sequentially and logically to complete HR workflows.
+
+The system will:
+
+* Automate hiring decisions
+* Track employee performance
+* Process leave requests
+* Generate HR outputs (offer letters, feedback, etc.)
+
+---
+
+## 4. Target Users
+
+* HR Teams
+* Hiring Managers
+* Startups / SMEs
+* Demo evaluators (hackathon judges)
+
+---
+
+## 5. Core Features
+
+### 5.1 Hiring Pipeline (Phase 1)
+
+#### 1. Resume Screening Agent
+
+* Input: Resume
+* Output: Score, shortlist decision, reasoning
+
+#### 2. Interview Agent
+
+* Generates interview questions
+* Evaluates candidate responses
+
+#### 3. Decision Agent
+
+* Combines screening + interview scores
+* Outputs: Hire / Reject decision
+
+#### 4. HR Agent
+
+* Generates offer letter
+* Outputs structured hiring result
+
+---
+
+### 5.2 Employee Lifecycle (Phase 2)
+
+#### 5. Performance Agent
+
+* Tracks:
+
+  * Task completion
+  * Deadlines
+* Outputs:
+
+  * Performance score
+  * Feedback
+  * Improvement suggestions
+
+#### 6. Leave Management Agent
+
+* Input: Leave request
+* Logic-based approval/rejection
+* AI generates justification
+
+#### 7. HR Supervisor Agent
+
+* Reviews employee data
+* Suggests:
+
+  * Promotions
+  * Warnings
+
+---
+
+### 5.3 Agent Activity Logs (Critical Feature)
+
+* Display all agent decisions step-by-step
+* Improves transparency and explainability
+
+---
+
+## 6. System Architecture
+
+### Frontend
+
+* React (generated via Antigravity)
+* Dashboard-based UI
+
+### Backend
+
+* Node.js (Express)
+
+### Database
+
+* Firebase or Supabase
+
+### AI Layer
+
+* Google Gemini API
+
+---
+
+## 7. Functional Requirements
+
+### FR1: Resume Processing
+
+* Upload resume
+* Parse text
+* Send to Screening Agent
+
+---
+
+### FR2: AI Agent Execution
+
+* Each agent must:
+
+  * Accept structured input
+  * Return structured output
+  * Pass data to next agent
+
+---
+
+### FR3: Workflow Orchestration
+
+* Sequential execution:
+
+  * Screening → Interview → Decision → HR
+
+---
+
+### FR4: Employee Management
+
+* Store employee data
+* Track tasks and performance
+
+---
+
+### FR5: Leave Handling
+
+* Accept leave request
+* Apply logic rules
+* Generate decision
+
+---
+
+### FR6: AI Decision Transparency
+
+* Display reasoning for each decision
+
+---
+
+## 8. Non-Functional Requirements
+
+* Fast response time (<2–3 seconds per agent call)
+* Clean UI/UX
+* Modular architecture
+* Scalable agent structure
+
+---
+
+## 9. Data Model
+
+### Collections / Tables:
+
+* Users
+* Candidates
+* Employees
+* Tasks
+* Leaves
+* Performance Reports
+* Salaries (optional)
+
+---
+
+## 10. User Flow
+
+### Hiring Flow:
+
+1. Upload Resume
+2. Screening Agent → shortlist
+3. Interview Agent → evaluate
+4. Decision Agent → select/reject
+5. HR Agent → generate offer
+
+---
+
+### Employee Flow:
+
+1. Add employee
+2. Assign tasks
+3. Submit leave request
+4. Performance evaluation
+5. HR decision output
+
+---
+
+## 11. API Design (Sample)
+
+POST /api/screen
+POST /api/interview
+POST /api/decision
+POST /api/hr/generate-offer
+POST /api/leave/apply
+GET /api/performance/:employeeId
+
+---
+
+## 12. Success Metrics
+
+* End-to-end workflow execution
+* Accuracy of decisions (reasonable outputs)
+* Clear agent separation
+* Explainable logs
+
+---
+
+## 13. Risks & Mitigation
+
+| Risk             | Mitigation                 |
+| ---------------- | -------------------------- |
+| AI hallucination | Use strict prompts         |
+| Time constraint  | Limit scope to core agents |
+| Over-complexity  | Keep logic simple          |
+
+---
+
+## 14. Future Scope
+
+* Payroll automation
+* Multi-company support
+* Real-time analytics
+* Integration with external HR tools
+
+---
+
+## 15. Demo Plan
+
+1. Upload resume
+2. Show screening output
+3. Generate interview questions
+4. Show decision result
+5. Generate offer letter
+6. Add employee
+7. Simulate leave + performance
+8. Display agent logs
+
+---
+
+## 16. Final Positioning
+
+**“An AI-powered multi-agent HR system that autonomously manages hiring and employee lifecycle workflows with explainable decision-making.”**
+
+---

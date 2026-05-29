@@ -1,0 +1,483 @@
+{
+  "candidates": [
+    {
+      "id": "f73beef2-6503-4504-80f0-2ec9c4a3b8f7",
+      "name": "charan",
+      "email": "charankumarjamatara@gmail.com",
+      "role": "FULLSTACK DEVELOPER",
+      "examLink": "http://localhost:5174/exam/f73beef2-6503-4504-80f0-2ec9c4a3b8f7",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 46,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "rejected",
+      "timestamp": "2026-04-01T21:11:40.986Z",
+      "skillMatchScore": 100,
+      "communicationRating": "Excellent",
+      "recommendation": "yes",
+      "aiReasoning": "Fallback Justification: Candidate achieved a final aggregated score of 46. Decision defaults to strictly tracking exactly to the mathematical >= 75 threshold rules."
+    },
+    {
+      "id": "f0635672-a129-44dd-8087-0a06680be6ba",
+      "name": "charan",
+      "email": "charankumarjamatara@gmail.com",
+      "role": "FULLSTACK DEV",
+      "examLink": "http://localhost:5174/exam/f0635672-a129-44dd-8087-0a06680be6ba",
+      "examStatus": "completed",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 50,
+      "screeningScore": 85,
+      "interviewScore": 80,
+      "status": "rejected",
+      "timestamp": "2026-04-01T21:19:45.860Z",
+      "examScore": 0
+    },
+    {
+      "id": "5960567e-b0bf-4db9-bfad-284116bedcab",
+      "name": "suchita",
+      "email": "suchitra.katragadda24@sasi.ac.in",
+      "role": "DATA ANALYSIS",
+      "examLink": "http://localhost:5174/exam/5960567e-b0bf-4db9-bfad-284116bedcab",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "screening",
+      "timestamp": "2026-04-01T22:04:49.970Z"
+    },
+    {
+      "id": "15dd33b3-7298-43f2-bbc7-87fd39afc95c",
+      "name": "suchita",
+      "email": "suchitra.katragadda24@sasi.ac.in",
+      "role": "data analyt",
+      "examLink": "http://localhost:5174/exam/15dd33b3-7298-43f2-bbc7-87fd39afc95c",
+      "examStatus": "completed",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 34,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "rejected",
+      "timestamp": "2026-04-01T22:22:11.767Z",
+      "examScore": 0,
+      "aiReasoning": "The candidate was automatically rejected because a Technical Evaluation Score of 0 indicates a failure to meet the non-negotiable proficiency threshold required for the role. Consequently, the Aggregated Final Formula Result of 34 falls significantly below the minimum mathematical baseline necessary for advancement in the selection process."
+    },
+    {
+      "id": "ca306ba1-0812-4b55-8891-72ad49a07112",
+      "name": "bhargav",
+      "email": "charankumarjamatara@gmail.com",
+      "role": "FULLSTACK DEVELOPER",
+      "examLink": "http://localhost:5174/exam/ca306ba1-0812-4b55-8891-72ad49a07112",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "screening",
+      "timestamp": "2026-04-01T23:19:28.604Z"
+    },
+    {
+      "id": "1c96453f-42c8-4866-9aa9-37685382fe32",
+      "name": "bhargav",
+      "email": "charankumarjamatara@gmail.com",
+      "role": "FULLSTACK DEVELOPER",
+      "examLink": "http://localhost:5174/exam/1c96453f-42c8-4866-9aa9-37685382fe32",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "screening",
+      "timestamp": "2026-04-02T00:14:14.424Z"
+    },
+    {
+      "id": "69975277-85f3-4837-8132-2a705cdbf4d8",
+      "name": "vasavi",
+      "email": "vasaviphani10@gmail.com",
+      "role": "FULLSTACK DEV",
+      "examLink": "http://localhost:5174/exam/69975277-85f3-4837-8132-2a705cdbf4d8",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "screening",
+      "timestamp": "2026-04-02T00:14:51.943Z"
+    },
+    {
+      "id": "bb41dd6d-8e48-42e5-bee8-1ec515328083",
+      "name": "vasavi",
+      "email": "vasaviphani10@gmail.com",
+      "role": "FULLSTACK DEV",
+      "examLink": "http://localhost:5174/exam/bb41dd6d-8e48-42e5-bee8-1ec515328083",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 20,
+      "interviewScore": 0,
+      "status": "rejected",
+      "timestamp": "2026-04-02T00:33:39.284Z"
+    },
+    {
+      "id": "48120778-4f50-4a3c-8e76-a611f69e1283",
+      "name": "bhargav",
+      "email": "charankumarjamatara@gmail.com",
+      "role": "FULLSTACK DEVELOPER",
+      "examLink": "http://localhost:5173/exam/48120778-4f50-4a3c-8e76-a611f69e1283",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "screening",
+      "timestamp": "2026-04-02T03:28:18.606Z"
+    },
+    {
+      "id": "b32109e9-8a65-4959-8013-bfd21426100d",
+      "name": "teja sri",
+      "email": "charankumarjamatara@gmail.com",
+      "role": "FULLSTACK DEVELOPER",
+      "examLink": "http://localhost:5173/exam/b32109e9-8a65-4959-8013-bfd21426100d",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "screening",
+      "timestamp": "2026-04-07T16:27:40.580Z"
+    },
+    {
+      "id": "81113836-1c59-4d9d-b402-05226c26e091",
+      "name": "charan",
+      "email": "charankumarjamatara@gmail.com",
+      "role": "FULLSTACK DEVELOPER",
+      "examLink": "http://localhost:5173/exam/81113836-1c59-4d9d-b402-05226c26e091",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "screening",
+      "timestamp": "2026-04-22T12:16:10.671Z"
+    },
+    {
+      "id": "0e54dcf7-a549-49bf-99ab-a40ed6125983",
+      "name": "honeyy",
+      "email": "charan.jamatara24@sasi.ac.in",
+      "role": "Frontend developer",
+      "examLink": "http://localhost:5173/exam/0e54dcf7-a549-49bf-99ab-a40ed6125983",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "screening",
+      "timestamp": "2026-05-29T13:34:17.951Z"
+    }
+  ],
+  "agentLogs": [
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated charan: 85/100 → SHORTLIST",
+      "time": "02:41 am",
+      "timestamp": "2026-04-01T21:11:41.042Z",
+      "id": "1775077901042"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated charan: 85/100 → SHORTLIST",
+      "time": "02:49 am",
+      "timestamp": "2026-04-01T21:19:45.869Z",
+      "id": "1775078385869"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to charan (charankumarjamatara@gmail.com)",
+      "time": "02:49 am",
+      "timestamp": "2026-04-01T21:19:57.758Z",
+      "id": "1775078397758"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Candidate charan submitted exam",
+      "time": "02:50 am",
+      "timestamp": "2026-04-01T21:20:28.100Z",
+      "id": "1775078428102"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Score calculated: 0/100 (MCQ: 0, AI: 0)",
+      "time": "02:50 am",
+      "timestamp": "2026-04-01T21:20:28.100Z",
+      "id": "1775078428105"
+    },
+    {
+      "agent": "Decision Agent",
+      "action": "Final status generated → REJECTED (Total Weighted: 50)",
+      "time": "02:50 am",
+      "timestamp": "2026-04-01T21:20:28.100Z",
+      "id": "1775078428109"
+    },
+    {
+      "agent": "Decision Agent",
+      "action": "Calculated aggregate candidate score: 46",
+      "time": "03:24 am",
+      "timestamp": "2026-04-01T21:54:45.690Z",
+      "id": "1775080485690"
+    },
+    {
+      "agent": "Decision Agent",
+      "action": "Generated AI reasoning sequence",
+      "time": "03:24 am",
+      "timestamp": "2026-04-01T21:54:45.690Z",
+      "id": "1775080485692"
+    },
+    {
+      "agent": "Decision Agent",
+      "action": "REJECTED candidate charan",
+      "time": "03:24 am",
+      "timestamp": "2026-04-01T21:54:45.690Z",
+      "id": "1775080485692"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated suchita: 85/100 → SHORTLIST",
+      "time": "03:34 am",
+      "timestamp": "2026-04-01T22:04:49.988Z",
+      "id": "1775081089988"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated suchita: 85/100 → SHORTLIST",
+      "time": "03:52 am",
+      "timestamp": "2026-04-01T22:22:11.784Z",
+      "id": "1775082131784"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to suchita (suchitra.katragadda24@sasi.ac.in)",
+      "time": "03:52 am",
+      "timestamp": "2026-04-01T22:22:24.891Z",
+      "id": "1775082144891"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Candidate suchita submitted interview questions",
+      "time": "03:55 am",
+      "timestamp": "2026-04-01T22:25:59.282Z",
+      "id": "1775082379537"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Interview evaluated intelligently: 0/100 score matrix",
+      "time": "03:55 am",
+      "timestamp": "2026-04-01T22:25:59.282Z",
+      "id": "1775082379538"
+    },
+    {
+      "agent": "Decision Agent",
+      "action": "Final status autonomously generated → REJECTED (Total Weighted: 34)",
+      "time": "03:55 am",
+      "timestamp": "2026-04-01T22:25:59.282Z",
+      "id": "1775082379539"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to suchita (suchitra.katragadda24@sasi.ac.in)",
+      "time": "03:57 am",
+      "timestamp": "2026-04-01T22:27:29.026Z",
+      "id": "1775082449026"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated bhargav: 85/100 → SHORTLIST",
+      "time": "04:49 am",
+      "timestamp": "2026-04-01T23:19:28.663Z",
+      "id": "1775085568663"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to bhargav (charankumarjamatara@gmail.com)",
+      "time": "04:49 am",
+      "timestamp": "2026-04-01T23:19:35.803Z",
+      "id": "1775085575803"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated bhargav: 85/100 → SHORTLIST",
+      "time": "05:44 am",
+      "timestamp": "2026-04-02T00:14:14.474Z",
+      "id": "1775088854474"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated vasavi: 85/100 → SHORTLIST",
+      "time": "05:44 am",
+      "timestamp": "2026-04-02T00:14:51.946Z",
+      "id": "1775088891946"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to vasavi (vasaviphani10@gmail.com)",
+      "time": "05:45 am",
+      "timestamp": "2026-04-02T00:15:01.676Z",
+      "id": "1775088901676"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to vasavi (vasaviphani10@gmail.com)",
+      "time": "05:45 am",
+      "timestamp": "2026-04-02T00:15:20.304Z",
+      "id": "1775088920304"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to bhargav (charankumarjamatara@gmail.com)",
+      "time": "05:47 am",
+      "timestamp": "2026-04-02T00:17:19.816Z",
+      "id": "1775089039816"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to bhargav (charankumarjamatara@gmail.com)",
+      "time": "06:03 am",
+      "timestamp": "2026-04-02T00:33:35.939Z",
+      "id": "1775090015939"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated vasavi: 20/100 → REJECT",
+      "time": "06:03 am",
+      "timestamp": "2026-04-02T00:33:39.287Z",
+      "id": "1775090019287"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to bhargav (charankumarjamatara@gmail.com)",
+      "time": "06:38 am",
+      "timestamp": "2026-04-02T01:08:56.262Z",
+      "id": "1775092136262"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated bhargav: 85/100 → SHORTLIST",
+      "time": "08:58 am",
+      "timestamp": "2026-04-02T03:28:18.656Z",
+      "id": "1775100498656"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to bhargav (charankumarjamatara@gmail.com)",
+      "time": "01:54 pm",
+      "timestamp": "2026-04-03T08:24:11.587Z",
+      "id": "1775204651587"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated teja sri: 85/100 → SHORTLIST",
+      "time": "09:57 pm",
+      "timestamp": "2026-04-07T16:27:40.901Z",
+      "id": "1775579260901"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to teja sri (charankumarjamatara@gmail.com)",
+      "time": "09:58 pm",
+      "timestamp": "2026-04-07T16:28:01.414Z",
+      "id": "1775579281415"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated charan: 85/100 → SHORTLIST",
+      "time": "05:46 pm",
+      "timestamp": "2026-04-22T12:16:10.863Z",
+      "id": "1776860170863"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to suchita (suchitra.katragadda24@sasi.ac.in)",
+      "time": "05:47 pm",
+      "timestamp": "2026-04-22T12:17:48.532Z",
+      "id": "1776860268532"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to teja sri (charankumarjamatara@gmail.com)",
+      "time": "09:12 pm",
+      "timestamp": "2026-04-25T15:42:44.616Z",
+      "id": "1777131764616"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated honeyy: 85/100 → SHORTLIST",
+      "time": "07:04 pm",
+      "timestamp": "2026-05-29T13:34:18.032Z",
+      "id": "1780061658033"
+    }
+  ],
+  "employees": [
+    {
+      "name": "charan kumar",
+      "role": "FULLSTACK DEV",
+      "performance": 0,
+      "status": "active",
+      "joinDate": "Apr 2026",
+      "id": "1775079202822"
+    },
+    {
+      "name": "vasavi",
+      "role": "Data Engineer",
+      "performance": 0,
+      "status": "active",
+      "joinDate": "Apr 2026",
+      "id": "1775079230221"
+    },
+    {
+      "name": "jahnavi",
+      "role": "hair spealist",
+      "performance": 0,
+      "status": "active",
+      "joinDate": "Apr 2026",
+      "id": "1775079264041"
+    },
+    {
+      "name": "suchitra",
+      "role": "beautician",
+      "performance": 0,
+      "status": "active",
+      "joinDate": "Apr 2026",
+      "id": "1775079307999"
+    },
+    {
+      "name": "Bhargav",
+      "role": "ForntEnd Dev",
+      "performance": 0,
+      "status": "active",
+      "joinDate": "Apr 2026",
+      "id": "1775079328004"
+    },
+    {
+      "name": "lABSGdch",
+      "role": "UX Enigneer",
+      "performance": 0,
+      "status": "active",
+      "joinDate": "Apr 2026",
+      "id": "1775090052396"
+    }
+  ],
+  "leaves": [],
+  "performance": []
+}

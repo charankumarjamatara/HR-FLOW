@@ -1,0 +1,417 @@
+# Design Document (System + Low-Level Design)
+
+## Product: Autonomous HR Operating System
+
+---
+
+## 1. System Overview
+
+A web-based multi-agent system where each HR function is implemented as an independent AI agent. The system orchestrates these agents in structured workflows to simulate real-world HR operations.
+
+---
+
+## 2. High-Level Architecture
+
+### Components:
+
+1. **Frontend (React - Antigravity Generated)**
+
+   * User interaction layer
+   * Displays workflows, results, logs
+
+2. **Backend (Node.js + Express)**
+
+   * API handling
+   * Agent orchestration
+   * Business logic
+
+3. **AI Layer**
+
+   * Gemini API integration
+
+4. **Database**
+
+   * Firebase / Supabase
+
+---
+
+### Data Flow:
+
+User → Frontend → Backend API → Agent Controller → AI / Logic → Database → Response → UI
+
+---
+
+## 3. System Modules
+
+### 3.1 Frontend Modules
+
+#### Pages:
+
+1. **Hiring Dashboard**
+
+   * Resume upload
+   * Candidate pipeline visualization
+
+2. **Employee Dashboard**
+
+   * Employee list
+   * Performance metrics
+   * Leave requests
+
+3. **Agent Logs Panel**
+
+   * Chronological display of agent decisions
+
+---
+
+### Components:
+
+* ResumeUploader
+* CandidateCard
+* WorkflowStepper
+* EmployeeTable
+* LeaveRequestForm
+* AgentLogViewer
+
+---
+
+## 4. Backend Design
+
+### 4.1 Folder Structure
+
+```id="f1x8pz"
+backend/
+ ├── controllers/
+ │    ├── screeningAgent.js
+ │    ├── interviewAgent.js
+ │    ├── decisionAgent.js
+ │    ├── hrAgent.js
+ │    ├── performanceAgent.js
+ │    ├── leaveAgent.js
+ │
+ ├── routes/
+ │    ├── hiringRoutes.js
+ │    ├── employeeRoutes.js
+ │
+ ├── services/
+ │    ├── geminiService.js
+ │
+ ├── models/
+ │    ├── userModel.js
+ │    ├── employeeModel.js
+ │    ├── leaveModel.js
+ │
+ ├── utils/
+ │    ├── promptTemplates.js
+ │
+ └── server.js
+```
+
+---
+
+## 5. Agent Design (Core Layer)
+
+Each agent follows a **standard interface**:
+
+### Agent Structure:
+
+```js id="d3kp9c"
+async function agent(inputData) {
+  // 1. Preprocess input
+  // 2. Call AI or apply logic
+  // 3. Return structured output
+}
+```
+
+---
+
+## 6. Agent Specifications
+
+### 6.1 Screening Agent
+
+* Input: Resume text
+* Processing: Gemini API
+* Output:
+
+```json id="p1x9rt"
+{
+  "score": number,
+  "decision": "shortlist/reject",
+  "reason": "string"
+}
+```
+
+---
+
+### 6.2 Interview Agent
+
+* Input: Candidate data
+* Output:
+
+```json id="k29p4x"
+{
+  "questions": [],
+  "evaluation": {
+    "technical": number,
+    "communication": number
+  }
+}
+```
+
+---
+
+### 6.3 Decision Agent
+
+* Input:
+
+  * Screening score
+  * Interview score
+
+* Logic:
+
+```js id="6gq8nl"
+finalScore = (screening + interview) / 2;
+decision = finalScore > threshold ? "Hire" : "Reject";
+```
+
+---
+
+### 6.4 HR Agent
+
+* Generates:
+
+  * Offer letter (AI-generated text)
+
+---
+
+### 6.5 Performance Agent
+
+* Input:
+
+  * Task completion
+  * Deadlines
+
+* Output:
+
+```json id="b7q1zm"
+{
+  "score": number,
+  "feedback": "string",
+  "improvement": "string"
+}
+```
+
+---
+
+### 6.6 Leave Management Agent
+
+* Input:
+
+  * Leave request
+  * Leave balance
+  * Team workload
+
+* Logic-first approach:
+
+```js id="n8y3wl"
+if (leaveBalance > 2 && workload < 70) approve = true;
+else approve = false;
+```
+
+* AI generates explanation
+
+---
+
+## 7. Workflow Orchestration
+
+### Hiring Pipeline:
+
+```text id="j6y1fs"
+Resume Upload
+   ↓
+Screening Agent
+   ↓
+Interview Agent
+   ↓
+Decision Agent
+   ↓
+HR Agent
+```
+
+---
+
+### Employee Lifecycle:
+
+```text id="q2n8va"
+Employee Data
+   ↓
+Performance Agent
+   ↓
+Leave Agent
+   ↓
+HR Supervisor Agent
+```
+
+---
+
+## 8. Database Design
+
+### Tables:
+
+#### Users
+
+* id
+* name
+* role
+
+#### Candidates
+
+* id
+* resume
+* screeningScore
+* interviewScore
+* status
+
+#### Employees
+
+* id
+* name
+* role
+* joinDate
+
+#### Leaves
+
+* id
+* employeeId
+* days
+* status
+
+#### Tasks
+
+* id
+* employeeId
+* completed
+* deadline
+
+#### Performance
+
+* id
+* employeeId
+* score
+* feedback
+
+---
+
+## 9. API Design
+
+### Hiring APIs:
+
+* POST /api/hiring/screen
+* POST /api/hiring/interview
+* POST /api/hiring/decision
+* POST /api/hiring/offer
+
+---
+
+### Employee APIs:
+
+* POST /api/employee/add
+* GET /api/employee/list
+* POST /api/leave/apply
+* GET /api/performance/:id
+
+---
+
+## 10. AI Integration Layer
+
+### geminiService.js
+
+```js id="8k3n1p"
+async function callGemini(prompt) {
+  // API call logic
+}
+```
+
+### Prompt Strategy:
+
+* Strict role-based prompts
+* Structured outputs
+* Controlled responses
+
+---
+
+## 11. State Management (Frontend)
+
+* Use React state or Context API
+* Store:
+
+  * Candidate data
+  * Agent outputs
+  * Logs
+
+---
+
+## 12. Agent Logging System
+
+### Log Format:
+
+```json id="z4h2vb"
+{
+  "agent": "Screening Agent",
+  "action": "Evaluated Resume",
+  "result": "Score 8, Shortlisted",
+  "timestamp": ""
+}
+```
+
+Stored in DB or memory
+
+---
+
+## 13. UI Design Guidelines
+
+* Minimalist dashboard
+* Clear workflow visualization
+* Step-by-step pipeline
+* Highlight AI decisions
+
+---
+
+## 14. Error Handling
+
+* API failures → retry once
+* AI response invalid → fallback message
+* Missing data → validation errors
+
+---
+
+## 15. Performance Considerations
+
+* Avoid multiple AI calls simultaneously
+* Cache results where possible
+* Keep responses lightweight
+
+---
+
+## 16. Deployment Plan
+
+* Frontend → Vercel / Netlify
+* Backend → Render / Railway
+* DB → Firebase / Supabase
+
+---
+
+## 17. Future Enhancements
+
+* Real-time notifications
+* Advanced analytics dashboard
+* Multi-agent parallel execution
+* Payroll automation
+
+---
+
+## 18. Conclusion
+
+This system is designed as a modular, scalable, and explainable multi-agent architecture where each agent handles a specific HR responsibility and contributes to an orchestrated workflow.
+
+---

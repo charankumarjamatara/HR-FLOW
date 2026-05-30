@@ -9,14 +9,21 @@ router.get('/', async (req, res) => {
   try {
     const { search, status } = req.query;
     
-    // Fetch from persistent DB
-    const snapshot = await db.collection("employees").get();
-    let result = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    // Fetch from persistent DB with error-safe fallback
+    let result = [];
+    try {
+      const snapshot = await db.collection("employees").get();
+      if (snapshot && snapshot.docs) {
+        result = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      }
+    } catch (dbErr) {
+      console.warn("⚠️ Firestore 'employees' collection error, returning empty list:", dbErr.message);
+    }
 
     if (search) {
       const q = String(search).toLowerCase();
       result = result.filter(
-        e => e.name.toLowerCase().includes(q) || e.role.toLowerCase().includes(q)
+        e => e.name && e.name.toLowerCase().includes(q) || e.role && e.role.toLowerCase().includes(q)
       );
     }
 

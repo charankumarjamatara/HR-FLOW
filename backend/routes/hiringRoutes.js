@@ -332,15 +332,29 @@ router.get('/candidates', async (req, res) => {
       { id: 'offer', label: 'Offer', status: 'pending' },
     ];
     
-    const snapshot = await db.collection("candidates").get();
-    const candidates = snapshot.docs.map(doc => {
-      const data = doc.data();
-      return { id: doc.id, ...data };
-    });
+    let candidates = [];
+    try {
+      const snapshot = await db.collection("candidates").get();
+      if (snapshot && snapshot.docs) {
+        candidates = snapshot.docs.map(doc => {
+          const data = doc.data();
+          return { id: doc.id, ...data };
+        });
+      }
+    } catch (dbErr) {
+      console.warn("⚠️ Firestore 'candidates' collection error, returning empty list:", dbErr.message);
+    }
     
-    const logSnapshot = await db.collection("agentLogs").get();
-    const agentLogs = logSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-       .sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp)); // Sort descending
+    let agentLogs = [];
+    try {
+      const logSnapshot = await db.collection("agentLogs").get();
+      if (logSnapshot && logSnapshot.docs) {
+        agentLogs = logSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+           .sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp)); // Sort descending
+      }
+    } catch (dbErr) {
+      console.warn("⚠️ Firestore 'agentLogs' collection error, returning empty list:", dbErr.message);
+    }
 
     res.json({ candidates, pipelineSteps, agentLogs });
   } catch (error) {

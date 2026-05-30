@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import Layout from "../components/Layout";
 import { Card } from "../components/ui/card";
+import { API_BASE_URL } from "../config";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
 import { Input } from "../components/ui/input";
@@ -45,7 +46,7 @@ export default function Hiring() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch("/api/hiring/candidates");
+      const res = await fetch(`${API_BASE_URL}/api/hiring/candidates`);
       if (res.ok) {
         const data = await res.json();
         const sorted = (data.candidates || []).sort((a: Candidate, b: Candidate) => (b.finalScore || 0) - (a.finalScore || 0));
@@ -81,7 +82,7 @@ export default function Hiring() {
     formData.append("role", uploadRole);
 
     try {
-      const res = await fetch("/api/hiring/screen", {
+      const res = await fetch(`${API_BASE_URL}/api/hiring/screen`, {
         method: "POST",
         body: formData,
       });
@@ -107,7 +108,7 @@ export default function Hiring() {
   const handleSendExam = async (candidateId: string) => {
     setSendingLink(candidateId);
     try {
-        const res = await fetch("/api/hiring/send-exam", {
+        const res = await fetch(`${API_BASE_URL}/api/hiring/send-exam`, {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({ candidateId })
@@ -117,7 +118,8 @@ export default function Hiring() {
         const result = await res.json();
         setAgentLogs(prev => [result.log, ...prev]);
         
-        prompt("Exam Link Generated! Since Gmail SMTP expects a real 16-digit App Password, you can directly copy/paste this URL to test the Exam Agent:", `http://localhost:5173/exam/${candidateId}`);
+        const examUrl = `${window.location.origin}${window.location.pathname}#/exam/${candidateId}`;
+        prompt("Exam Link Generated! Since Gmail SMTP expects a real 16-digit App Password, you can directly copy/paste this URL to test the Exam Agent:", examUrl);
         fetchData();
     } catch(err) {
         alert("Failed to send exam link. Check logs.");

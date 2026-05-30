@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Layout from "../components/Layout";
 import { Card } from "../components/ui/card";
 import { Users, UserCheck, CalendarDays, TrendingUp } from "lucide-react";
+import { API_BASE_URL } from "../config";
 
 // Map string icon names from API to Lucide components
 const iconMap: Record<string, any> = {
@@ -25,7 +26,7 @@ export default function Dashboard() {
 
   const fetchDashboardData = async () => {
     try {
-      const res = await fetch('/api/dashboard');
+      const res = await fetch(`${API_BASE_URL}/api/dashboard`);
       if (res.ok) {
         const data = await res.json();
         setDashboardData(data);

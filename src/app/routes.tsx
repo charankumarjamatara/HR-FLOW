@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createHashRouter } from "react-router";
 import Landing from "./pages/Landing";
 import Dashboard from "./pages/Dashboard";
 import Hiring from "./pages/Hiring";
@@ -7,7 +7,7 @@ import Leaves from "./pages/Leaves";
 import Performance from "./pages/Performance";
 import ExamPage from "./pages/ExamPage";
 
-export const router = createBrowserRouter([
+export const router = createHashRouter([
   {
     path: "/exam/:candidateId",
     Component: ExamPage,

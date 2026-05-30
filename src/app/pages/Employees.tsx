@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Layout from "../components/Layout";
 import { Card } from "../components/ui/card";
+import { API_BASE_URL } from "../config";
 import {
   Table,
   TableBody,
@@ -50,7 +51,7 @@ export default function Employees() {
   const fetchData = async () => {
     try {
       // Pass the SearchQuery natively back to API for backend searching
-      const res = await fetch(`/api/employees?search=${encodeURIComponent(searchQuery)}`);
+      const res = await fetch(`${API_BASE_URL}/api/employees?search=${encodeURIComponent(searchQuery)}`);
       if (res.ok) {
         const json = await res.json();
         setEmployees(json.employees || []);
@@ -74,7 +75,7 @@ export default function Employees() {
     }
     setAdding(true);
     try {
-      const res = await fetch("/api/employees", {
+      const res = await fetch(`${API_BASE_URL}/api/employees`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: newName, role: newRole, status: "active" })

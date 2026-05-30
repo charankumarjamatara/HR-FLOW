@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
 import { Card } from "../components/ui/card";
+import { API_BASE_URL } from "../config";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
@@ -22,7 +23,7 @@ export default function ExamPage() {
 
   // Fetch Candidate Details
   useEffect(() => {
-    fetch(`/api/hiring/${candidateId}`)
+    fetch(`${API_BASE_URL}/api/hiring/${candidateId}`)
        .then(res => res.json())
        .then(data => setCandidate(data))
        .catch(err => console.error("Could not fetch candidate", err));
@@ -58,7 +59,7 @@ export default function ExamPage() {
   const submitExam = async () => {
     setSubmitting(true);
     try {
-      const res = await fetch("/api/hiring/exam/submit", {
+      const res = await fetch(`${API_BASE_URL}/api/hiring/exam/submit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ candidateId, answers })

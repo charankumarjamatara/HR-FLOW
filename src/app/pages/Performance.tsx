@@ -110,7 +110,7 @@ export default function Performance() {
                   borderRadius: '0.5rem',
                 }}
               />
-              <Bar dataKey="score" fill="#2563eb" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="score" fill="var(--primary)" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </Card>

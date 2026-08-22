@@ -20,6 +20,7 @@ interface Employee {
   id: string;
   name: string;
   role: string;
+  skills?: string[];
   performance: number;
   status: "active" | "on-leave" | "remote";
   joinDate: string;
@@ -46,6 +47,7 @@ export default function Employees() {
   const [showAddForm, setShowAddForm] = useState(false);
   const [newName, setNewName] = useState("");
   const [newRole, setNewRole] = useState("");
+  const [newSkills, setNewSkills] = useState("");
   const [adding, setAdding] = useState(false);
 
   const fetchData = async () => {
@@ -75,14 +77,16 @@ export default function Employees() {
     }
     setAdding(true);
     try {
+      const skillsArray = newSkills.split(",").map(s => s.trim()).filter(s => s !== "");
       const res = await fetch(`${API_BASE_URL}/api/employees`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: newName, role: newRole, status: "active" })
+        body: JSON.stringify({ name: newName, role: newRole, skills: skillsArray, status: "active" })
       });
       if (res.ok) {
         setNewName("");
         setNewRole("");
+        setNewSkills("");
         setShowAddForm(false);
         fetchData(); // instantly force refresh
       }
@@ -102,10 +106,6 @@ export default function Employees() {
             <h1>Employees</h1>
             <p className="text-muted-foreground mt-1 flex items-center gap-2">
               Manage your workforce
-              <span className="relative flex h-3 w-3 inline-block">
-                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                 <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-              </span>
             </p>
           </div>
           <Button onClick={() => setShowAddForm(!showAddForm)} className="w-full sm:w-auto">
@@ -117,12 +117,17 @@ export default function Employees() {
         {showAddForm && (
           <Card className="p-4 sm:p-6 shadow-sm border-blue-100 bg-blue-50/20">
              <h3 className="mb-4">Register New Employee Profile</h3>
-             <div className="flex flex-col sm:flex-row gap-4">
-               <Input placeholder="Full Name (e.g. John Doe)" value={newName} onChange={e => setNewName(e.target.value)} disabled={adding}/>
-               <Input placeholder="Designated Role (e.g. UX Engineer)" value={newRole} onChange={e => setNewRole(e.target.value)} disabled={adding}/>
-               <Button onClick={handleAddEmployee} disabled={adding}>
-                  {adding ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : "Save Profile"}
-               </Button>
+             <div className="flex flex-col gap-4">
+               <div className="flex flex-col sm:flex-row gap-4">
+                 <Input placeholder="Full Name (e.g. John Doe)" value={newName} onChange={e => setNewName(e.target.value)} disabled={adding}/>
+                 <Input placeholder="Designated Role (e.g. UX Engineer)" value={newRole} onChange={e => setNewRole(e.target.value)} disabled={adding}/>
+               </div>
+               <div className="flex flex-col sm:flex-row gap-4 items-center">
+                 <Input placeholder="Skills (comma-separated, e.g. React, Python)" value={newSkills} onChange={e => setNewSkills(e.target.value)} disabled={adding}/>
+                 <Button onClick={handleAddEmployee} disabled={adding} className="whitespace-nowrap">
+                    {adding ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : "Save Profile"}
+                 </Button>
+               </div>
              </div>
           </Card>
         )}
@@ -149,7 +154,6 @@ export default function Employees() {
                   <p className="font-medium">{employee.name}</p>
                   <p className="text-sm text-muted-foreground">{employee.role}</p>
                 </div>
-                {getStatusBadge(employee.status)}
               </div>
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
@@ -173,23 +177,31 @@ export default function Employees() {
             <TableHeader>
               <TableRow>
                 <TableHead>Name</TableHead>
-                <TableHead>Role</TableHead>
+                <TableHead>Role & Skills</TableHead>
                 <TableHead>Performance</TableHead>
-                <TableHead>Status</TableHead>
                 <TableHead>Join Date</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {employees.length === 0 ? (
                  <TableRow>
-                    <TableCell colSpan={5} className="text-center py-8 text-muted-foreground">No matching employees.</TableCell>
+                    <TableCell colSpan={4} className="text-center py-8 text-muted-foreground">No matching employees.</TableCell>
                  </TableRow>
               ) : (
                 employees.map((employee) => (
                   <TableRow key={employee.id}>
                     <TableCell>{employee.name}</TableCell>
                     <TableCell className="text-muted-foreground">
-                      {employee.role}
+                      <div className="flex flex-col gap-1">
+                        <span>{employee.role}</span>
+                        {employee.skills && employee.skills.length > 0 && (
+                           <div className="flex flex-wrap gap-1 mt-1">
+                             {employee.skills.map(s => (
+                               <Badge key={s} variant="outline" className="text-xs bg-muted/50">{s}</Badge>
+                             ))}
+                           </div>
+                        )}
+                      </div>
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-3 min-w-[180px]">
@@ -197,7 +209,6 @@ export default function Employees() {
                         <span className="text-sm">{employee.performance}%</span>
                       </div>
                     </TableCell>
-                    <TableCell>{getStatusBadge(employee.status)}</TableCell>
                     <TableCell className="text-muted-foreground">
                       {employee.joinDate}
                     </TableCell>

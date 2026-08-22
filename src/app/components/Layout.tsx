@@ -9,6 +9,7 @@ import {
   Menu,
   X,
   Sparkles,
+  Briefcase,
 } from "lucide-react";
 import { Button } from "./ui/button";
 import {
@@ -29,6 +30,8 @@ const menuItems = [
   { icon: Users, label: "Employees", path: "/employees" },
   { icon: CalendarDays, label: "Leaves", path: "/leaves" },
   { icon: TrendingUp, label: "Performance", path: "/performance" },
+  { icon: Briefcase, label: "Projects", path: "/projects" },
+  { icon: Sparkles, label: "Skill Forecast", path: "/forecast" },
 ];
 
 function SidebarContent({

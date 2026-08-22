@@ -147,7 +147,7 @@ export default function Hiring() {
             <h1>Hiring Pipeline</h1>
             <p className="text-muted-foreground mt-1">Multi-Agent System Orchestrating Recruitment</p>
           </div>
-          <div className="flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-xl border border-blue-100 shadow-sm text-sm font-medium">
+          <div className="flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-xl border border-primary/20 shadow-sm text-sm font-medium">
              <Bot className="w-5 h-5" /> Auto-Evaluation Active
           </div>
         </div>
@@ -157,7 +157,7 @@ export default function Hiring() {
             
             <Card className="p-4 sm:p-6 shadow-sm border-blue-100">
               <h3 className="mb-4 flex items-center gap-2">
-                 <Bot className="w-5 h-5 text-blue-600" /> New Candidate Pipeline
+                 <Bot className="w-5 h-5 text-primary" /> New Candidate Pipeline
               </h3>
               
               <div className="space-y-4 mb-6">
@@ -178,9 +178,9 @@ export default function Hiring() {
               </div>
 
               {uploading ? (
-                 <div className="border-2 border-dashed border-blue-200 rounded-lg p-6 sm:p-8 text-center bg-blue-50/50">
-                   <Loader2 className="w-8 h-8 text-blue-600 mx-auto mb-3 animate-spin" />
-                   <p className="text-blue-800 font-medium mb-1">Agents are parsing via Gemini APIs...</p>
+                 <div className="border-2 border-dashed border-primary/30 rounded-lg p-6 sm:p-8 text-center bg-primary/5">
+                   <Loader2 className="w-8 h-8 text-primary mx-auto mb-3 animate-spin" />
+                   <p className="text-primary font-medium mb-1">Agents are parsing via Gemini APIs...</p>
                  </div>
               ) : (
                 <div 
@@ -208,7 +208,7 @@ export default function Hiring() {
                   </div>
                 ) : (
                   candidates.map((candidate) => (
-                    <Card key={candidate.id} className="p-4 sm:p-5 shadow-sm space-y-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-l-4 border-l-blue-500">
+                    <Card key={candidate.id} className="p-4 sm:p-5 shadow-sm space-y-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-l-4 border-l-primary">
                       <div className="space-y-3 flex-1">
                         <div className="flex items-center gap-3">
                            <h4 className="font-semibold text-lg">{candidate.name}</h4>
@@ -235,14 +235,13 @@ export default function Hiring() {
                            )}
                         </div>
                         
-                        {/* Automated AI Reasoning Result Display */}
                         {candidate.aiReasoning && (
-                           <div className="mt-4 bg-blue-50/50 rounded-lg p-4 border border-blue-100">
-                              <h5 className="text-xs font-bold text-blue-800 uppercase tracking-wider mb-2 flex items-center gap-2">
+                           <div className="mt-4 bg-primary/5 rounded-lg p-4 border border-primary/20">
+                              <h5 className="text-xs font-bold text-primary uppercase tracking-wider mb-2 flex items-center gap-2">
                                  {candidate.status === 'selected' ? <CheckCircle2 className="w-4 h-4 text-green-600"/> : <XCircle className="w-4 h-4 text-red-500" />}
                                  Decision Agent Analysis
                               </h5>
-                              <p className="text-sm text-slate-700 leading-relaxed italic border-l-2 border-blue-300 pl-3">
+                              <p className="text-sm text-slate-700 leading-relaxed italic border-l-2 border-primary/30 pl-3">
                                  "{candidate.aiReasoning}"
                               </p>
                            </div>
@@ -274,7 +273,7 @@ export default function Hiring() {
                   agentLogs.map((log, index) => (
                     <div key={index} className="pb-4 border-b border-border last:border-0 last:pb-0 animate-in fade-in slide-in-from-top-2">
                       <div className="flex items-start justify-between mb-1 gap-2">
-                        <p className="text-sm font-medium text-blue-700">{log.agent}</p>
+                        <p className="text-sm font-medium text-primary">{log.agent}</p>
                         <span className="text-xs text-muted-foreground whitespace-nowrap">{log.time}</span>
                       </div>
                       <p className="text-sm text-muted-foreground">{log.action}</p>

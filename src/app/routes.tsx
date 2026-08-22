@@ -6,6 +6,8 @@ import Employees from "./pages/Employees";
 import Leaves from "./pages/Leaves";
 import Performance from "./pages/Performance";
 import ExamPage from "./pages/ExamPage";
+import SkillForecast from "./pages/SkillForecast";
+import Projects from "./pages/Projects";
 
 export const router = createHashRouter([
   {
@@ -35,5 +37,13 @@ export const router = createHashRouter([
   {
     path: "/performance",
     Component: Performance,
+  },
+  {
+    path: "/forecast",
+    Component: SkillForecast,
+  },
+  {
+    path: "/projects",
+    Component: Projects,
   },
 ]);

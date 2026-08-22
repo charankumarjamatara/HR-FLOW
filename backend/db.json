@@ -148,14 +148,16 @@
       "email": "charankumarjamatara@gmail.com",
       "role": "FULLSTACK DEVELOPER",
       "examLink": "http://localhost:5173/exam/b32109e9-8a65-4959-8013-bfd21426100d",
-      "examStatus": "pending",
+      "examStatus": "completed",
       "mcqScore": 0,
       "descriptiveScore": 0,
-      "finalScore": 0,
+      "finalScore": 34,
       "screeningScore": 85,
       "interviewScore": 0,
-      "status": "screening",
-      "timestamp": "2026-04-07T16:27:40.580Z"
+      "status": "rejected",
+      "timestamp": "2026-04-07T16:27:40.580Z",
+      "examScore": 0,
+      "aiReasoning": "Autonomous evaluation computed a weighted matrix resolving strictly to 34. Protocol dictates immediate internal rejected enforcement based mathematically against the >= 75 acceptance criterion mapping."
     },
     {
       "id": "81113836-1c59-4d9d-b402-05226c26e091",
@@ -186,6 +188,126 @@
       "interviewScore": 0,
       "status": "screening",
       "timestamp": "2026-05-29T13:34:17.951Z"
+    },
+    {
+      "id": "3c38dbf4-690c-4725-827d-34cf5f0325e9",
+      "name": "deepu",
+      "email": "charan.jamatara24@sasi.ac.in",
+      "role": "Frontend developer",
+      "examLink": "http://localhost:5173/exam/3c38dbf4-690c-4725-827d-34cf5f0325e9",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "screening",
+      "timestamp": "2026-05-30T12:54:11.266Z"
+    },
+    {
+      "id": "7fe50d39-453e-4f08-85fa-bf6780b715cf",
+      "name": "Charan ",
+      "email": "charankumarjamatara@gmail.com",
+      "role": "DATA ANALYST",
+      "examLink": "http://localhost:5173/exam/7fe50d39-453e-4f08-85fa-bf6780b715cf",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "screening",
+      "timestamp": "2026-08-17T03:50:26.613Z"
+    },
+    {
+      "id": "371094ce-54ab-49b4-a751-e36e6451a7bb",
+      "name": "kumar",
+      "email": "charan.jamatara24@sasi.ac.in",
+      "role": "Front End Developer",
+      "examLink": "http://localhost:5173/exam/371094ce-54ab-49b4-a751-e36e6451a7bb",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "screening",
+      "timestamp": "2026-08-21T12:36:05.458Z"
+    },
+    {
+      "id": "8b1ef84d-893e-423e-9aa8-08611b2e0643",
+      "name": "charan ",
+      "email": "charan.jamatara24@sasi.ac.in",
+      "role": "Front End Dev",
+      "examLink": "http://localhost:5173/exam/8b1ef84d-893e-423e-9aa8-08611b2e0643",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 85,
+      "interviewScore": 0,
+      "status": "screening",
+      "timestamp": "2026-08-21T12:43:19.309Z"
+    },
+    {
+      "id": "bacd1069-be8a-455a-a0a4-c4a82dfa809a",
+      "name": "suchitra",
+      "email": "suchitra.kantragadda24@sasi.ac.in",
+      "role": "Front end dev",
+      "examLink": "http://localhost:5173/exam/bacd1069-be8a-455a-a0a4-c4a82dfa809a",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 25,
+      "interviewScore": 0,
+      "status": "rejected",
+      "timestamp": "2026-08-21T12:56:32.084Z"
+    },
+    {
+      "id": "04d387d1-cad1-4d1f-9daf-ad48090e7d37",
+      "name": "teja",
+      "email": "charankumarjamatara@gmail.com",
+      "role": "Front end dev",
+      "examLink": "http://localhost:5173/exam/04d387d1-cad1-4d1f-9daf-ad48090e7d37",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 20,
+      "interviewScore": 0,
+      "status": "rejected",
+      "timestamp": "2026-08-21T12:59:58.204Z"
+    },
+    {
+      "id": "7f6115ac-0207-40eb-b085-33d52b8643e0",
+      "name": "tejaj",
+      "email": "charankumarjamatara@gmail.com",
+      "role": "data engineer",
+      "examLink": "http://localhost:5173/exam/7f6115ac-0207-40eb-b085-33d52b8643e0",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 25,
+      "interviewScore": 0,
+      "status": "rejected",
+      "timestamp": "2026-08-21T13:01:39.679Z"
+    },
+    {
+      "id": "e9f68942-117c-4cb6-9974-e285122e5607",
+      "name": "charan",
+      "email": "charankumarjamatara@gmail.com",
+      "role": "front end",
+      "examLink": "http://localhost:5173/exam/e9f68942-117c-4cb6-9974-e285122e5607",
+      "examStatus": "pending",
+      "mcqScore": 0,
+      "descriptiveScore": 0,
+      "finalScore": 0,
+      "screeningScore": 20,
+      "interviewScore": 0,
+      "status": "rejected",
+      "timestamp": "2026-08-22T14:32:21.082Z"
     }
   ],
   "agentLogs": [
@@ -426,6 +548,90 @@
       "time": "07:04 pm",
       "timestamp": "2026-05-29T13:34:18.032Z",
       "id": "1780061658033"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated deepu: 85/100 → SHORTLIST",
+      "time": "06:24 pm",
+      "timestamp": "2026-05-30T12:54:11.317Z",
+      "id": "1780145651317"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Email sent to teja sri (charankumarjamatara@gmail.com)",
+      "time": "07:00 pm",
+      "timestamp": "2026-05-30T13:30:52.214Z",
+      "id": "1780147852214"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Candidate teja sri submitted interview questions",
+      "time": "07:01 pm",
+      "timestamp": "2026-05-30T13:31:28.791Z",
+      "id": "1780147889123"
+    },
+    {
+      "agent": "Exam Agent",
+      "action": "Interview evaluated intelligently: 0/100 score matrix",
+      "time": "07:01 pm",
+      "timestamp": "2026-05-30T13:31:28.791Z",
+      "id": "1780147889124"
+    },
+    {
+      "agent": "Decision Agent",
+      "action": "Final status autonomously generated → REJECTED (Total Weighted: 34)",
+      "time": "07:01 pm",
+      "timestamp": "2026-05-30T13:31:28.791Z",
+      "id": "1780147889125"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated Charan : 85/100 → SHORTLIST",
+      "time": "09:20 am",
+      "timestamp": "2026-08-17T03:50:26.697Z",
+      "id": "1786938626698"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated kumar: 85/100 → SHORTLIST",
+      "time": "06:06 pm",
+      "timestamp": "2026-08-21T12:36:05.621Z",
+      "id": "1787315765621"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated charan : 85/100 → SHORTLIST",
+      "time": "06:13 pm",
+      "timestamp": "2026-08-21T12:43:19.377Z",
+      "id": "1787316199377"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated suchitra: 25/100 → REJECT",
+      "time": "06:26 pm",
+      "timestamp": "2026-08-21T12:56:32.122Z",
+      "id": "1787316992122"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated teja: 20/100 → REJECT",
+      "time": "06:29 pm",
+      "timestamp": "2026-08-21T12:59:58.207Z",
+      "id": "1787317198207"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated tejaj: 25/100 → REJECT",
+      "time": "06:31 pm",
+      "timestamp": "2026-08-21T13:01:39.682Z",
+      "id": "1787317299682"
+    },
+    {
+      "agent": "Screening Agent",
+      "action": "Evaluated charan: 20/100 → REJECT",
+      "time": "08:02 pm",
+      "timestamp": "2026-08-22T14:32:21.153Z",
+      "id": "1787409141153"
     }
   ],
   "employees": [
@@ -435,7 +641,14 @@
       "performance": 0,
       "status": "active",
       "joinDate": "Apr 2026",
-      "id": "1775079202822"
+      "id": "1775079202822",
+      "skills": [
+        "React",
+        "Python",
+        "GenAI",
+        "Cloud",
+        "Data Analysis"
+      ]
     },
     {
       "name": "vasavi",
@@ -443,7 +656,11 @@
       "performance": 0,
       "status": "active",
       "joinDate": "Apr 2026",
-      "id": "1775079230221"
+      "id": "1775079230221",
+      "skills": [
+        "UX Design",
+        "GenAI"
+      ]
     },
     {
       "name": "jahnavi",
@@ -451,7 +668,11 @@
       "performance": 0,
       "status": "active",
       "joinDate": "Apr 2026",
-      "id": "1775079264041"
+      "id": "1775079264041",
+      "skills": [
+        "React",
+        "GenAI"
+      ]
     },
     {
       "name": "suchitra",
@@ -459,7 +680,11 @@
       "performance": 0,
       "status": "active",
       "joinDate": "Apr 2026",
-      "id": "1775079307999"
+      "id": "1775079307999",
+      "skills": [
+        "Python",
+        "GenAI"
+      ]
     },
     {
       "name": "Bhargav",
@@ -467,7 +692,11 @@
       "performance": 0,
       "status": "active",
       "joinDate": "Apr 2026",
-      "id": "1775079328004"
+      "id": "1775079328004",
+      "skills": [
+        "React",
+        "GenAI"
+      ]
     },
     {
       "name": "lABSGdch",
@@ -475,9 +704,119 @@
       "performance": 0,
       "status": "active",
       "joinDate": "Apr 2026",
-      "id": "1775090052396"
+      "id": "1775090052396",
+      "skills": [
+        "Cloud"
+      ]
+    },
+    {
+      "name": "sai",
+      "role": "frontend designer",
+      "performance": 0,
+      "status": "active",
+      "joinDate": "May 2026",
+      "id": "1780139851104",
+      "skills": [
+        "React",
+        "Python"
+      ]
+    },
+    {
+      "name": "deepu",
+      "role": "ausdfas",
+      "performance": 0,
+      "status": "active",
+      "joinDate": "May 2026",
+      "id": "1780145668842",
+      "skills": [
+        "Data Analysis"
+      ]
+    },
+    {
+      "name": "kumar",
+      "role": "ux engineer",
+      "performance": 0,
+      "status": "active",
+      "joinDate": "Aug 2026",
+      "id": "1787407502649",
+      "skills": [
+        "React",
+        "GenAI"
+      ]
+    },
+    {
+      "name": "batman",
+      "role": "Data Engineer",
+      "skills": [
+        "Python",
+        "GenAI",
+        "Data Analysis",
+        "SQL",
+        "MYSQL"
+      ],
+      "performance": 0,
+      "status": "active",
+      "joinDate": "Aug 2026",
+      "id": "1787409401888"
     }
   ],
   "leaves": [],
-  "performance": []
+  "performance": [],
+  "projects": [
+    {
+      "id": "proj-1",
+      "name": "AI Customer Support",
+      "startDate": "2026-08-22T14:29:46.523Z",
+      "durationMonths": 6,
+      "requiredSkills": {
+        "GenAI": 8,
+        "Python": 5,
+        "React": 3,
+        "Cloud": 4
+      }
+    },
+    {
+      "id": "proj-2",
+      "name": "Internal Dashboard Rewrite",
+      "startDate": "2026-09-21T14:29:46.524Z",
+      "durationMonths": 4,
+      "requiredSkills": {
+        "React": 6,
+        "UX Design": 2
+      }
+    },
+    {
+      "id": "proj-3",
+      "name": "Data Pipeline Migration",
+      "startDate": "2026-10-21T14:29:46.524Z",
+      "durationMonths": 8,
+      "requiredSkills": {
+        "Python": 4,
+        "Cloud": 6,
+        "Data Analysis": 5
+      }
+    },
+    {
+      "id": "proj-4",
+      "name": "Predictive Analytics Engine",
+      "startDate": "2026-09-06T14:29:46.524Z",
+      "durationMonths": 12,
+      "requiredSkills": {
+        "GenAI": 5,
+        "Data Analysis": 3,
+        "Python": 6
+      }
+    },
+    {
+      "name": "skill forecast",
+      "durationMonths": 2,
+      "requiredSkills": {
+        "\"GenAI": 3,
+        "\"React": 4,
+        "\"Node": 3
+      },
+      "startDate": "2026-08-22T14:37:55.741Z",
+      "id": "1787409475741"
+    }
+  ]
 }

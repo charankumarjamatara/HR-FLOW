@@ -51,10 +51,9 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// POST /api/employees — add new employee
 router.post('/', async (req, res) => {
   try {
-    const { name, role, status = 'active' } = req.body;
+    const { name, role, status = 'active', skills = [] } = req.body;
 
     if (!name || !role) {
       return res.status(400).json({ error: 'Name and role are required' });
@@ -67,6 +66,7 @@ router.post('/', async (req, res) => {
     const newEmployee = {
       name,
       role,
+      skills,
       performance: 0,
       status,
       joinDate,

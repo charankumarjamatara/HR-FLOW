@@ -195,7 +195,7 @@ export default function Leaves() {
           {label}
         </Badge>
         {aiProcessed && (
-          <Badge variant="outline" className="text-xs bg-blue-50/50 text-blue-700 border-blue-200 gap-1 font-medium">
+          <Badge variant="outline" className="text-xs bg-primary/10 text-primary border-primary/20 gap-1 font-medium">
             🤖 AI Processed
           </Badge>
         )}
@@ -215,7 +215,7 @@ export default function Leaves() {
             </p>
           </div>
           <div className="flex items-center gap-4 bg-card border border-border rounded-xl p-3 pr-5 shadow-sm">
-            <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50 text-blue-600 shrink-0">
+            <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 text-primary shrink-0">
               <Bot className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -318,7 +318,7 @@ export default function Leaves() {
                         <Button 
                           onClick={() => processWithAI(request)} 
                           disabled={processingId === request.id}
-                          className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white gap-2 transition-all"
+                          className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground gap-2 transition-all"
                         >
                           {processingId === request.id ? (
                             <Loader2 className="w-4 h-4 animate-spin" />
@@ -331,7 +331,7 @@ export default function Leaves() {
                         <div className="bg-muted/30 rounded-lg border border-border/50 overflow-hidden">
                           <div className="bg-muted/50 px-3 sm:px-4 py-2 border-b border-border/50 flex items-center justify-between gap-2">
                             <h5 className="font-medium text-sm flex items-center gap-1.5 text-foreground">
-                              <Bot className="w-4 h-4 text-blue-600 shrink-0" />
+                              <Bot className="w-4 h-4 text-primary shrink-0" />
                               AI Decision
                             </h5>
                             <span className="text-xs text-muted-foreground hidden sm:block">Processed by Leave Management Agent</span>
@@ -391,7 +391,7 @@ export default function Leaves() {
             <Card className="flex flex-col h-[400px] lg:h-[600px] border-border/50 shadow-sm overflow-hidden lg:sticky lg:top-8">
               <div className="bg-muted/30 px-4 py-3 border-b border-border/50 flex items-center justify-between">
                 <h3 className="font-semibold text-sm flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-blue-600" />
+                  <Activity className="w-4 h-4 text-primary" />
                   Agent Activity
                 </h3>
                 <Badge variant="secondary" className="text-xs font-normal">Live</Badge>

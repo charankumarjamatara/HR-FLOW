@@ -1,12 +1,13 @@
+import './env.js';
 import express from 'express';
-import dotenv from 'dotenv';
-dotenv.config({ path: '.env.local' });
 import cors from 'cors';
 import hiringRoutes from './routes/hiringRoutes.js';
 import employeeRoutes from './routes/employeeRoutes.js';
 import leaveRoutes from './routes/leaveRoutes.js';
 import performanceRoutes from './routes/performanceRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
+import forecastRoutes from './routes/forecastRoutes.js';
+import projectRoutes from './routes/projectRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -21,6 +22,8 @@ app.use('/api/employees', employeeRoutes);
 app.use('/api/leaves', leaveRoutes);
 app.use('/api/performance', performanceRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/forecast', forecastRoutes);
+app.use('/api/projects', projectRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

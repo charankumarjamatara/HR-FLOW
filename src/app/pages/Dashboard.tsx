@@ -53,11 +53,6 @@ export default function Dashboard() {
           <h1>Dashboard</h1>
           <p className="text-muted-foreground mt-1 flex items-center gap-2">
             Overview of your AI-powered HR system 
-            <span className="relative flex h-3 w-3 inline-block">
-               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-               <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-            </span>
-            <span className="text-xs text-green-500 font-medium">Live Linked</span>
           </p>
         </div>
 
@@ -76,7 +71,7 @@ export default function Dashboard() {
                   <p className="text-sm text-muted-foreground">{stat.label}</p>
                   <p className="text-2xl sm:text-3xl font-bold">{stat.value}</p>
                   <p className={`text-sm ${
-                    stat.changeType === "positive" ? "text-accent" : "text-muted-foreground"
+                    stat.changeType === "positive" ? "text-primary" : "text-muted-foreground"
                   }`}>
                     {stat.change}
                   </p>
@@ -98,7 +93,7 @@ export default function Dashboard() {
                 >
                   <div className="flex justify-between items-start mb-1 gap-2">
                     <p className="text-sm font-medium">{activity.action}</p>
-                    <span className="text-xs font-semibold text-accent whitespace-nowrap">{activity.time}</span>
+                    <span className="text-xs font-semibold text-primary whitespace-nowrap">{activity.time}</span>
                   </div>
                   <p className="text-sm text-muted-foreground">{activity.detail}</p>
                 </div>
@@ -117,7 +112,7 @@ export default function Dashboard() {
                 >
                   <div className="flex justify-between items-start mb-1 gap-2">
                     <p className="text-sm font-medium">{agent.name}</p>
-                    <span className="text-xs px-2 py-1 bg-accent/10 text-accent rounded-full whitespace-nowrap animate-pulse">
+                    <span className="text-xs px-2 py-1 bg-primary/10 text-primary rounded-full whitespace-nowrap animate-pulse">
                       {agent.status}
                     </span>
                   </div>

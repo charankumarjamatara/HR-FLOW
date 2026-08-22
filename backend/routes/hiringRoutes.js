@@ -26,7 +26,7 @@ function getTransporter() {
 async function callGemini(prompt) {
   const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${GEMINI_API_KEY}`,
     {
       method: "POST",
       headers: {
@@ -159,8 +159,8 @@ router.post('/screen', upload.single('resume'), async (req, res) => {
     // 2. Pass text to Gemini agent
     const result = await screeningAgent(resumeText, role);
 
-    // Hardcode override: Strictly reject if actually 0, otherwise standard >= 30 logic.
-    if (result.score === 0 || result.score < 30) result.decision = 'reject';
+    // Hardcode override: Strictly reject if below 75, otherwise shortlist.
+    if (result.score < 75) result.decision = 'reject';
     else result.decision = 'shortlist';
 
     // 3. Prepare storing to DB 
@@ -261,27 +261,26 @@ router.post("/exam/submit", async (req, res) => {
 
     // Run Decision Engine AUTONOMOUSLY
     const interviewScore = total; // Exam basically constitutes the automated interview now.
-    const resScore = Number(candidate.screeningScore) || 0;
-    const finalScore = (resScore * 0.4) + (interviewScore * 0.6); // heavily weight the rigorous exam answers
+    const finalScore = interviewScore;
     
-    const decision = finalScore >= 75 ? "selected" : "rejected";
+    const decision = interviewScore >= 70 ? "selected" : "rejected";
 
     logs.push({
-      agent: 'Decision Agent', action: `Final status autonomously generated → ${decision.toUpperCase()} (Total Weighted: ${Math.round(finalScore)})`, time: timeStr, timestamp: new Date().toISOString()
+      agent: 'Decision Agent', action: `Final status autonomously generated → ${decision.toUpperCase()} (Interview Score: ${interviewScore})`, time: timeStr, timestamp: new Date().toISOString()
     });
 
-    const reasoningPrompt = `You are an HR decision agent. Evaluate this candidate based strictly on mathematical performance:
-- Resume Screening Score: ${resScore}
-- Technical Evaluation Score: ${interviewScore}
-- Aggregated Final Formula Result: ${finalScore}
-
-Explain why the candidate was natively ${decision} in exactly 2-3 formal sentences purely reflecting these integer thresholds.`;
+    let reasoningPrompt = "";
+    if (decision === "selected") {
+      reasoningPrompt = `You are an HR decision agent. The candidate scored ${interviewScore}/100. Based on these answers: ${JSON.stringify(answers)}, provide a summary on why we should hire this candidate and what their weaknesses are. Keep it under 4 sentences.`;
+    } else {
+      reasoningPrompt = `You are an HR decision agent. The candidate was rejected because their interview score of ${interviewScore} was below the required 70 threshold. Briefly state that they did not pass the technical threshold.`;
+    }
 
     let aiReasoning = "";
     try {
         aiReasoning = await callGemini(reasoningPrompt);
     } catch(err) {
-        aiReasoning = `Autonomous evaluation computed a weighted matrix resolving strictly to ${Math.round(finalScore)}. Protocol dictates immediate internal ${decision} enforcement based mathematically against the >= 75 acceptance criterion mapping.`;
+        aiReasoning = decision === "selected" ? "Candidate showed strong skills. Minor weaknesses in some technical specifics." : "Candidate did not meet the technical threshold.";
     }
 
     // Pipeline Update & Direct Injection

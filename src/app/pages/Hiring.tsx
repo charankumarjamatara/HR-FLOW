@@ -6,6 +6,7 @@ import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
 import { Input } from "../components/ui/input";
 import { Upload, Bot, Loader2, Send, CheckCircle2, XCircle } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
 
 interface Candidate {
   id: string;
@@ -32,9 +33,84 @@ interface AgentLog {
   timestamp?: string;
 }
 
+function TeamFitAnalyzer({ candidate, teams }: { candidate: Candidate, teams: any[] }) {
+    const [selectedProjectId, setSelectedProjectId] = useState<string>("");
+    const [analyzing, setAnalyzing] = useState(false);
+    const [result, setResult] = useState<any>(null);
+
+    const projectTeams = teams.filter(t => t.id !== "unassigned");
+
+    const handleAnalyze = async () => {
+        if (!selectedProjectId) return alert("Select a project");
+        setAnalyzing(true);
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/teams/analyze`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                 candidateId: candidate.id,
+                 projectId: selectedProjectId,
+                 proposedRole: candidate.role
+              })
+           });
+           if (res.ok) {
+              const data = await res.json();
+              setResult(data);
+           } else {
+              alert("Analysis failed.");
+           }
+        } catch (e) {
+           console.error("Error analyzing:", e);
+        } finally {
+           setAnalyzing(false);
+        }
+    }
+
+    return (
+        <div className="mt-4 border-t pt-4 border-slate-100">
+           <h5 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">Project Team Compatibility</h5>
+           {!result ? (
+               <div className="flex gap-2 items-center max-w-md">
+                   <Select value={selectedProjectId} onValueChange={setSelectedProjectId}>
+                      <SelectTrigger className="h-9 text-sm bg-white">
+                         <SelectValue placeholder="Select team to analyze..." />
+                      </SelectTrigger>
+                      <SelectContent>
+                         {projectTeams.map(t => (
+                            <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>
+                         ))}
+                      </SelectContent>
+                   </Select>
+                   <Button size="sm" onClick={handleAnalyze} disabled={analyzing || !selectedProjectId} className="h-9 text-sm whitespace-nowrap">
+                      {analyzing ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : null}
+                      Analyze Fit
+                   </Button>
+               </div>
+           ) : (
+               <div className="bg-slate-50 rounded-lg p-4 border border-slate-100 space-y-4">
+                   <div className="flex items-center justify-between">
+                       <span className="text-sm font-semibold text-slate-700">Fit Score: {result.score}%</span>
+                       <Badge variant={result.score >= 80 ? "default" : result.score >= 65 ? "secondary" : "destructive"}>
+                           {result.classification}
+                       </Badge>
+                   </div>
+                   <div className="text-sm text-slate-600">
+                       <p className="font-medium text-xs uppercase tracking-wider text-slate-500 mb-1">AI Reasoning:</p>
+                       <p className="leading-relaxed">{result.aiExplanation}</p>
+                   </div>
+                   <Button variant="outline" size="sm" className="w-full sm:w-auto" onClick={() => setResult(null)}>
+                       Analyze Different Team
+                   </Button>
+               </div>
+           )}
+        </div>
+    )
+}
+
 export default function Hiring() {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [agentLogs, setAgentLogs] = useState<AgentLog[]>([]);
+  const [teams, setTeams] = useState<any[]>([]);
 
   const [uploading, setUploading] = useState(false);
   const [uploadName, setUploadName] = useState("");
@@ -46,12 +122,21 @@ export default function Hiring() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch(`${API_BASE_URL}/api/hiring/candidates`);
-      if (res.ok) {
-        const data = await res.json();
+      const [candRes, teamsRes] = await Promise.all([
+         fetch(`${API_BASE_URL}/api/hiring/candidates`),
+         fetch(`${API_BASE_URL}/api/teams`)
+      ]);
+      
+      if (candRes.ok) {
+        const data = await candRes.json();
         const sorted = (data.candidates || []).sort((a: Candidate, b: Candidate) => (b.finalScore || 0) - (a.finalScore || 0));
         setCandidates(sorted);
         setAgentLogs(data.agentLogs || []);
+      }
+      
+      if (teamsRes.ok) {
+         const data = await teamsRes.json();
+         setTeams(data.teams || []);
       }
     } catch (err) {
       console.error("Failed to fetch data:", err);
@@ -60,7 +145,7 @@ export default function Hiring() {
 
   useEffect(() => {
     fetchData();
-    const interval = setInterval(fetchData, 3000);
+    const interval = setInterval(fetchData, 60000);
     return () => clearInterval(interval);
   }, []);
 
@@ -245,6 +330,9 @@ export default function Hiring() {
                                  "{candidate.aiReasoning}"
                               </p>
                            </div>
+                        )}
+                        {candidate.status === "selected" && (
+                           <TeamFitAnalyzer candidate={candidate} teams={teams} />
                         )}
                       </div>
 

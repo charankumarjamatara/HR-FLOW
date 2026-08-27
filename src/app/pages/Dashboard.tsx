@@ -40,8 +40,8 @@ export default function Dashboard() {
     // Initial fetch on mount
     fetchDashboardData();
 
-    // Setup aggressive 3-second polling for live presentation
-    const intv = setInterval(fetchDashboardData, 3000);
+    // Setup less aggressive polling to save Firebase quota
+    const intv = setInterval(fetchDashboardData, 60000);
     return () => clearInterval(intv);
   }, []);
 

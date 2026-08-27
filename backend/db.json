@@ -642,6 +642,7 @@
       "status": "active",
       "joinDate": "Apr 2026",
       "id": "1775079202822",
+      "projectId": "proj-1",
       "skills": [
         "React",
         "Python",
@@ -657,6 +658,7 @@
       "status": "active",
       "joinDate": "Apr 2026",
       "id": "1775079230221",
+      "projectId": "proj-1",
       "skills": [
         "UX Design",
         "GenAI"
@@ -669,6 +671,7 @@
       "status": "active",
       "joinDate": "Apr 2026",
       "id": "1775079264041",
+      "projectId": "proj-2",
       "skills": [
         "React",
         "GenAI"

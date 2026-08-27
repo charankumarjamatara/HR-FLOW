@@ -66,7 +66,7 @@ export default function Employees() {
   useEffect(() => {
     fetchData();
     // Live data polling specifically requested
-    const intv = setInterval(fetchData, 3000);
+    const intv = setInterval(fetchData, 60000);
     return () => clearInterval(intv);
   }, [searchQuery]); // Re-bind effect when search query changes so the interval respects the current filter
 

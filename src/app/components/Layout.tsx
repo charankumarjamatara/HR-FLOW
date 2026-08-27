@@ -94,7 +94,7 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <div className="flex h-screen bg-background">
       {/* Desktop Sidebar — hidden on mobile */}
-      <aside className="hidden md:flex w-64 border-r border-border bg-card flex-col">
+      <aside className="hidden md:flex w-64 border-r border-border bg-sidebar flex-col">
         <SidebarContent />
       </aside>
 
@@ -105,7 +105,7 @@ export default function Layout({ children }: LayoutProps) {
             <SheetTitle>Navigation</SheetTitle>
             <SheetDescription>Main navigation menu</SheetDescription>
           </SheetHeader>
-          <div className="flex flex-col h-full bg-card">
+          <div className="flex flex-col h-full bg-sidebar">
             <SidebarContent onNavigate={() => setMobileOpen(false)} />
           </div>
         </SheetContent>

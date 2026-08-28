@@ -19,6 +19,7 @@ import {
   SheetTitle,
   SheetDescription,
 } from "./ui/sheet";
+import logo from "../../logo.png";
 
 interface LayoutProps {
   children: ReactNode;
@@ -52,9 +53,7 @@ function SidebarContent({
       {/* Logo */}
       <div className="p-6 border-b border-border">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center">
-            <Sparkles className="w-4 h-4 text-primary" />
-          </div>
+          <img src={logo} alt="HR FLOW" className="w-10 h-10 object-contain rounded-lg" />
           <div>
             <h2 className="text-lg leading-tight">HR FLOW</h2>
             <p className="text-xs text-muted-foreground">AI-Powered System</p>
@@ -124,7 +123,7 @@ export default function Layout({ children }: LayoutProps) {
             <Menu className="w-5 h-5" />
           </Button>
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-primary" />
+            <img src={logo} alt="HR FLOW" className="w-6 h-6 object-contain rounded" />
             <span className="font-medium">HR FLOW</span>
           </div>
           <div className="w-9" /> {/* Spacer for centering */}
